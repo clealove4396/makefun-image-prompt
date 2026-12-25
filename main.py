@@ -23,6 +23,8 @@ def validate(entry: str) -> None:
     lines = entry.splitlines()
     assert len(lines) == 2, "entry must be exactly two lines"
     assert "[subject]" in lines[0], "line 1 must keep the [subject] placeholder"
+    assert lines[1].startswith("Detail:"), "line 2 must start with 'Detail:'"
+    assert entry.endswith("\n"), "entry must end with a newline"
     assert len(entry) <= 140, f"entry is {len(entry)} characters, over the 140 limit"
     lowered = entry.lower()
     for word in BANNED:
